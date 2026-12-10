@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Sable & Silk — hair, nails and spa in Lekki Phase 1, Lagos. Braids, silk press, wigs, nails, facials and massage. Book a chair in under a minute.">
+<link rel="icon" href="data:,">
+<title>Sable &amp; Silk — Hair, Nails &amp; Spa in Lekki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if (window.tailwind) tailwind.config = { theme: { extend: {
+  colors: { espresso:'#1C1512', cream:'#F6EFE6', copper:'#B5694A', gold:'#C49A6C' },
+  fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
+} } };
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="bar">
+    <a class="wordmark" href="#top" aria-label="Sable and Silk home">SABLE <span>&amp;</span> SILK</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#specialists">Specialists</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#membership">Membership</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="pill book-now" href="#booking">Book Now</a>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Serv<em>ices</em></a>
+  <a href="#specialists">Special<em>ists</em></a>
+  <a href="#gallery">Gall<em>ery</em></a>
+  <a href="#membership">Member<em>ship</em></a>
+  <a href="#visit">Vis<em>it</em></a>
+  <a href="#booking" style="border:0;color:var(--gold)">Book a chair</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <img src="assets/img-01.jpg" alt="Woman with long knotless braids in warm golden light" fetchpriority="high">
+    <div class="hero-inner">
+      <p class="eyebrow">Sable &amp; Silk · Lekki Phase 1</p>
+      <h1>Leave lighter.<br>Look <em>expensive.</em></h1>
+      <p class="hero-sub">Hair, nails and spa in Lekki. Book a chair in under a minute.</p>
+      <div class="hero-cta">
+        <a class="pill pill-cream" href="#booking">Book a chair</a>
+        <a class="pill pill-outline" href="#services">See the menu</a>
+      </div>
+      <div class="trust">
+        <span><span class="star">★</span> <b>4.9</b> from 312 reviews</span><span aria-hidden="true">·</span>
+        <span>Walk-ins welcome</span><span aria-hidden="true">·</span>
+        <span>Open Tue to Sun</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The Menu</p>
+        <h2>Priced plainly,<br>done <em>properly.</em></h2>
+        <p class="lede" style="margin-top:20px">No “DM for price”. Every service, its time and its cost, on the page. Add what you want and it lands straight in your booking.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Service categories" id="menuTabs"></div>
+      <div class="menu-grid">
+        <div id="menuList" role="tabpanel"></div>
+        <figure class="menu-photo oval" style="margin:0">
+          <img id="menuPhoto" src="assets/img-02.jpg" alt="Knotless braids in a sunlit salon">
+          <figcaption id="menuCaption">Knotless, waist-length, no tension.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALISTS -->
+  <section class="section dark" id="specialists">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Specialists</p>
+        <h2>Hands you can <em>trust.</em></h2>
+        <p class="lede" style="margin-top:20px">Four chairs, four specialists, no guesswork about who is touching your hair. Pick your person and we hold their chair for you.</p>
+      </div>
+      <div class="spec-grid" id="specGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Transformations</p>
+        <h2>Proof, not <em>promises.</em></h2>
+        <p class="lede" style="margin-top:20px">Drag the handle. This is what one sitting in the right chair does.</p>
+      </div>
+      <div class="ba" id="baSlider" aria-label="Before and after knotless braids comparison. Drag to compare.">
+        <img class="before" src="assets/img-03.jpg" alt="Before braiding, natural hair blown out">
+        <div class="after-wrap" id="baAfter"><img src="assets/img-04.jpg" alt="After, finished knotless braids in the salon chair"></div>
+        <span class="ba-label l">Before</span><span class="ba-label r">After</span>
+        <div class="ba-handle" id="baHandle"><div class="ba-knob" aria-hidden="true">‹ ›</div></div>
+      </div>
+      <div class="ba-caption">
+        <span><b>Knotless Braids</b> &nbsp;·&nbsp; three hours with Adaeze</span>
+        <span>From ₦35,000 · tension-free, so you can sleep on them tonight</span>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section" id="booking" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Booking</p>
+        <h2>Book your <em>chair.</em></h2>
+        <p class="lede" style="margin-top:20px">Four short steps. Your total updates as you go, and a ₦5,000 deposit holds the chair.</p>
+      </div>
+
+      <div class="booking-grid" id="bookingGrid">
+        <div class="wizard">
+          <div class="steps" id="stepDots" role="tablist" aria-label="Booking steps"></div>
+
+          <div class="panel" data-panel="1">
+            <h3>What are we doing?</h3>
+            <p class="hint">Pick one service or stack a few. Hair and nails in one sitting is the whole point.</p>
+            <div id="servicePicker"></div>
+          </div>
+
+          <div class="panel" data-panel="2">
+            <h3>Whose chair?</h3>
+            <p class="hint">Choose a specialist, or take the first free chair and we will match you well.</p>
+            <div class="spec-pick" id="specPicker"></div>
+          </div>
+
+          <div class="panel" data-panel="3">
+            <h3>When suits you?</h3>
+            <p class="hint">We are closed on Mondays. Greyed-out times are already taken.</p>
+            <p class="sub-label">Day</p>
+            <div class="date-grid" id="dateGrid"></div>
+            <p class="sub-label">Time</p>
+            <div class="slot-grid" id="slotGrid"></div>
+            <p class="note-line"><i>◆</i> Sunday slots fill fast. Book the weekend early.</p>
+          </div>
+
+          <div class="panel" data-panel="4">
+            <h3>Nearly there.</h3>
+            <p class="hint">We will confirm on WhatsApp within the hour, during opening times.</p>
+            <div class="field">
+              <label for="bkName">Your name</label>
+              <input id="bkName" type="text" autocomplete="name" placeholder="e.g. Funmi Adeyemi">
+            </div>
+            <div class="field">
+              <label for="bkPhone">Phone / WhatsApp</label>
+              <input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 123 4567">
+            </div>
+            <div class="field">
+              <label for="bkNote">Anything we should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <textarea id="bkNote" placeholder="Hair length, inspiration photo coming on WhatsApp, a quiet chair, anything."></textarea>
+            </div>
+          </div>
+
+          <div class="error" id="wizardError" role="alert"></div>
+          <div class="wizard-nav">
+            <button class="pill pill-ghost" id="backBtn" type="button">Back</button>
+            <button class="pill pill-copper" id="nextBtn" type="button">Continue</button>
+          </div>
+        </div>
+
+        <aside class="summary" aria-label="Booking summary">
+          <p class="eyebrow">Your Visit</p>
+          <h3>The short version</h3>
+          <div class="sum-services" id="sumServices"></div>
+          <div class="sum-row"><span class="k">Specialist</span><span class="v" id="sumSpec">Any specialist</span></div>
+          <div class="sum-row"><span class="k">Day</span><span class="v" id="sumDate">Not chosen</span></div>
+          <div class="sum-row"><span class="k">Time</span><span class="v" id="sumTime">Not chosen</span></div>
+          <div class="sum-row"><span class="k">Chair time</span><span class="v" id="sumDuration">—</span></div>
+          <div class="sum-total"><span class="k">Total</span><span class="v" id="sumTotal">₦0</span></div>
+          <div class="deposit"><b>₦5,000 deposit</b> secures your chair and comes off your total on the day. The balance is paid at the salon, card or transfer.</div>
+        </aside>
+      </div>
+
+      <div class="confirm-card" id="confirmCard" aria-live="polite">
+        <div class="confirm-seal" aria-hidden="true">✓</div>
+        <h3>Your chair is <em>held.</em></h3>
+        <div><span class="ref" id="confirmRef">SS-0000</span></div>
+        <p style="color:var(--ink-70);max-width:480px;margin:14px auto 0;line-height:1.65" id="confirmIntro"></p>
+        <div class="confirm-details" id="confirmDetails"></div>
+        <div class="deposit" style="max-width:520px;margin:0 auto;background:#FBF4EC;border-color:rgba(181,105,74,.35);color:var(--ink-70)">
+          A <b style="color:var(--espresso)">₦5,000 deposit</b> secures this booking and is deducted from your total. Send it after we confirm on WhatsApp, and please arrive ten minutes early.
+        </div>
+        <div class="confirm-cta">
+          <a class="pill pill-copper" id="whatsConfirm" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+          <button class="pill pill-ghost" id="bookAnother" type="button">Book another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section class="section dark" id="membership">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Membership</p>
+        <h2>The <em>ritual,</em> monthly.</h2>
+        <p class="lede" style="margin-top:20px">For women who are in the chair every other week anyway. One payment, your regular slots held, no rebooking dance.</p>
+        <div class="billing-toggle" role="tablist" aria-label="Billing period">
+          <button type="button" class="active" data-billing="monthly">Monthly</button>
+          <button type="button" data-billing="quarterly">Quarterly · save 10%</button>
+        </div>
+      </div>
+      <div class="tier-grid" id="tierGrid"></div>
+      <p style="color:var(--cream-70);font-size:13.5px;margin-top:28px">Pause or cancel any month. Unused visits roll over once. Memberships start at the salon after your first visit.</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Reviews</p>
+        <h2>Lekki is <em>talking.</em></h2>
+      </div>
+      <div class="review-grid">
+        <div class="reveal">
+          <div class="score-big">4.9</div>
+          <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+          <p class="score-sub"><b>312 Google reviews</b> and counting. Most mention the same two things: we start on time, and the braids do not hurt.</p>
+        </div>
+        <div class="review-cards" id="reviewCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section" id="visit" style="padding-top:20px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Visit</p>
+        <h2>Come and <em>sit.</em></h2>
+      </div>
+      <div class="visit-grid">
+        <figure class="visit-photo arch reveal" style="margin:0">
+          <img src="assets/img-05.jpg" alt="Inside Sable and Silk, arched mirrors and styling chairs in warm light">
+        </figure>
+        <div class="reveal">
+          <div class="info-block">
+            <div class="k">Address</div>
+            <div class="v"><b>14 Admiralty Way</b><br>Lekki Phase 1, Lagos</div>
+          </div>
+          <div class="info-block">
+            <div class="k">Hours</div>
+            <div class="v">
+              <div class="hours-row"><span>Tuesday – Sunday</span><span>9am – 7pm</span></div>
+              <div class="hours-row"><span>Monday</span><span>Closed</span></div>
+              <div class="hours-row"><span>Walk-ins</span><span>Welcome</span></div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="k">Reach us</div>
+            <div class="v">
+              <a href="tel:+2348012345678">+234 801 234 5678</a><br>
+              <a href="https://wa.me/2348012345678" target="_blank" rel="noopener">WhatsApp the salon</a><br>
+              <a href="https://instagram.com/sableandsilk" target="_blank" rel="noopener">@sableandsilk</a> on Instagram
+            </div>
+          </div>
+        </div>
+        <div class="map-card reveal">
+          <div class="map-art" aria-hidden="true">
+            <div class="map-pin"><div class="tag">Sable &amp; Silk</div><div class="dot"></div></div>
+          </div>
+          <div class="map-body">
+            <b>Admiralty Way, Lekki Phase 1</b>
+            <p>Two minutes from the Lekki-Ikoyi link bridge end of Admiralty Way. Parking on the forecourt, generator on standby, always.</p>
+            <a class="pill pill-dark" href="https://www.google.com/maps/search/?api=1&amp;query=14+Admiralty+Way+Lekki+Phase+1+Lagos" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="wordmark">SABLE <span>&amp;</span> SILK</div>
+      <p class="foot-blurb">Hair, nails and spa on Admiralty Way. Braids that do not hurt, silk presses that move, and chairs that start on time.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <div class="foot-links">
+        <a href="#services">Services &amp; prices</a>
+        <a href="#specialists">Specialists</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#membership">Membership</a>
+        <a href="#booking">Book a chair</a>
+      </div>
+    </div>
+    <div>
+      <p class="foot-h">The Sunday Letter</p>
+      <p style="color:var(--cream-70);font-size:15px;line-height:1.65;margin:0 0 20px">One short email a week. New slots, member openings, and the styles Lekki is asking for.</p>
+      <form class="news-form" id="newsForm">
+        <label class="sr-only" for="newsEmail" style="position:absolute;left:-9999px">Email address</label>
+        <input id="newsEmail" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="pill pill-copper" type="submit">Join</button>
+      </form>
+      <p class="news-thanks" id="newsThanks">You are in. See you on Sunday.</p>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© <span id="year"></span> Sable &amp; Silk, Lekki Phase 1, Lagos</span>
+    <span>Tue – Sun, 9am – 7pm · Closed Mondays</span>
+  </div>
+</footer>
+
+<a class="mobile-book" id="mobileBook" href="#booking">Book a chair</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
