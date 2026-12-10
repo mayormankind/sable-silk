@@ -347,7 +347,7 @@ function confirmBooking(){
   var name=$("#bkName").value.trim(), phone=$("#bkPhone").value.trim();
   if(name.length<2){ showError("Please add your name so we know whose chair to hold."); $("#bkName").focus(); return; }
   if(phone.replace(/\D/g,"").length<10){ showError("Please add a valid phone or WhatsApp number."); $("#bkPhone").focus(); return; }
-  var ref="SS-"+Math.floor(1000+Math.random()*9000);
+  var ref="CC-"+Math.floor(1000+Math.random()*9000);
   var sp=specById(state.specialist);
   var specName=sp?sp.name+" ("+sp.role+")":"Any specialist";
   var services=state.services.map(function(id){return serviceById(id).name;}).join(", ");
@@ -367,7 +367,7 @@ function confirmBooking(){
   $("#confirmDetails").innerHTML=rows.map(function(r){
     return '<div class="sum-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+"</span></div>";
   }).join("");
-  var msg="Hello Sable & Silk, I just booked online.\nReference: "+ref+"\nName: "+name+
+  var msg="Hello Cowrie & Comb, I just booked online.\nReference: "+ref+"\nName: "+name+
     "\nService: "+services+"\nSpecialist: "+specName+"\nWhen: "+fmtDate(state.date)+" at "+fmtTime(state.time)+
     "\nTotal: "+money(total())+"\nPlease confirm my chair.";
   $("#whatsConfirm").href="https://wa.me/2348012345678?text="+encodeURIComponent(msg);
