@@ -58,7 +58,7 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
         <a class="pill pill-outline" href="#services">See the menu</a>
       </div>
       <div class="trust">
-        <span><span class="star">★</span> <b>4.9</b> from 312 reviews</span><span aria-hidden="true">·</span>
+        <span><b>Prices and times</b> shown upfront</span><span aria-hidden="true">·</span>
         <span>Walk-ins welcome</span><span aria-hidden="true">·</span>
         <span>Open Tue to Sun</span>
       </div>
@@ -103,8 +103,8 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">Transformations</p>
-        <h2>Proof, not <em>promises.</em></h2>
-        <p class="lede" style="margin-top:20px">Drag the handle. This is what one sitting in the right chair does.</p>
+        <h2>The <em>work.</em></h2>
+        <p class="lede" style="margin-top:20px">Drag the handle to see the finish, from blown out to braided.</p>
       </div>
       <div class="ba" id="baSlider" aria-label="Before and after knotless braids comparison. Drag to compare.">
         <img class="before" src="assets/img-03.jpg" alt="Before braiding, natural hair blown out">
@@ -147,24 +147,24 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
 
           <div class="panel" data-panel="3">
             <h3>When suits you?</h3>
-            <p class="hint">We are closed on Mondays. Greyed-out times are already taken.</p>
+            <p class="hint">Closed on Mondays, 25 and 26 December and 1 January. Greyed-out times are taken, past, or too late for your services to finish by 7pm.</p>
             <p class="sub-label">Day</p>
             <div class="date-grid" id="dateGrid"></div>
             <p class="sub-label">Time</p>
             <div class="slot-grid" id="slotGrid"></div>
-            <p class="note-line"><i>◆</i> Sunday slots fill fast. Book the weekend early.</p>
+            <p class="note-line" id="slotNote"><i>◆</i><span>Pick a start time that lets your services finish by 7pm.</span></p>
           </div>
 
           <div class="panel" data-panel="4">
             <h3>Nearly there.</h3>
-            <p class="hint">We will confirm on WhatsApp within the hour, during opening times.</p>
+            <p class="hint">Add your details. In a live salon version, these would go to the salon for confirmation on WhatsApp.</p>
             <div class="field">
               <label for="bkName">Your name</label>
               <input id="bkName" type="text" autocomplete="name" placeholder="e.g. Funmi Adeyemi">
             </div>
             <div class="field">
               <label for="bkPhone">Phone / WhatsApp</label>
-              <input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 123 4567">
+              <input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 000 0000">
             </div>
             <div class="field">
               <label for="bkNote">Anything we should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
@@ -194,15 +194,16 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
 
       <div class="confirm-card" id="confirmCard" aria-live="polite">
         <div class="confirm-seal" aria-hidden="true">✓</div>
-        <h3>Your chair is <em>held.</em></h3>
+        <h3>Here is your <em>booking.</em></h3>
         <div><span class="ref" id="confirmRef">CC-0000</span></div>
         <p style="color:var(--ink-70);max-width:480px;margin:14px auto 0;line-height:1.65" id="confirmIntro"></p>
         <div class="confirm-details" id="confirmDetails"></div>
         <div class="deposit" style="max-width:520px;margin:0 auto;background:#FBF4EC;border-color:rgba(181,105,74,.35);color:var(--ink-70)">
-          A <b style="color:var(--espresso)">₦5,000 deposit</b> secures this booking and is deducted from your total. Send it after we confirm on WhatsApp, and please arrive ten minutes early.
+          In a live salon version, a <b style="color:var(--espresso)">₦5,000 deposit</b> would secure this booking and come off your total. It would be sent after the salon confirms on WhatsApp.
         </div>
+        <p class="demo-note confirm-demo">Concept demo: no chair is reserved and nothing was sent. A real salon version would confirm this booking on WhatsApp.</p>
         <div class="confirm-cta">
-          <a class="pill pill-copper" id="whatsConfirm" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+          <button class="pill pill-copper" id="whatsConfirm" type="button" disabled aria-disabled="true" title="Disabled in this concept demo">Confirm on WhatsApp</button>
           <button class="pill pill-ghost" id="bookAnother" type="button">Book another</button>
         </div>
       </div>
@@ -226,20 +227,35 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section class="section" id="reviews">
+  <!-- HOW BOOKING WORKS -->
+  <section class="section" id="how-booking-works">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Reviews</p>
-        <h2>Lekki is <em>talking.</em></h2>
+        <p class="eyebrow">How Booking Works</p>
+        <h2>Clear before you <em>sit.</em></h2>
       </div>
-      <div class="review-grid">
+      <div class="proof-grid">
         <div class="reveal">
-          <div class="score-big">4.9</div>
-          <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
-          <p class="score-sub"><b>312 Google reviews</b> and counting. Most mention the same two things: we start on time, and the braids do not hurt.</p>
+          <div class="deposit-big">₦5,000</div>
+          <p class="proof-sub"><b>One deposit, explained upfront.</b> It holds the chair and comes off your total on the day. The balance is paid at the salon, card or transfer.</p>
         </div>
-        <div class="review-cards" id="reviewCards"></div>
+        <div class="proof-cards">
+          <article class="proof-card reveal">
+            <div class="proof-k">The menu</div>
+            <p>Every service is priced on the page, with its duration beside it. No “DM for price”, no surprise at the till.</p>
+            <div class="proof-foot">12 services, priced upfront</div>
+          </article>
+          <article class="proof-card reveal">
+            <div class="proof-k">Your time</div>
+            <p>Stack services and the chair time adds up as you go. Start times are only offered if your visit can finish by the 7pm close.</p>
+            <div class="proof-foot">Durations shown on every service</div>
+          </article>
+          <article class="proof-card reveal">
+            <div class="proof-k">The booking</div>
+            <p>Choose your services, your specialist and your time, then check the summary. You get a reference and the full total before anything is confirmed.</p>
+            <div class="proof-foot">Four steps, one clear summary</div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -265,15 +281,15 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
             <div class="v">
               <div class="hours-row"><span>Tuesday – Sunday</span><span>9am – 7pm</span></div>
               <div class="hours-row"><span>Monday</span><span>Closed</span></div>
+              <div class="hours-row"><span>25 and 26 Dec, 1 Jan</span><span>Closed</span></div>
               <div class="hours-row"><span>Walk-ins</span><span>Welcome</span></div>
             </div>
           </div>
           <div class="info-block">
-            <div class="k">Reach us</div>
+            <div class="k">Booking</div>
             <div class="v">
-              <a href="tel:+2348012345678">+234 801 234 5678</a><br>
-              <a href="https://wa.me/2348012345678" target="_blank" rel="noopener">WhatsApp the salon</a><br>
-              <a href="https://instagram.com/cowrieandcomb" target="_blank" rel="noopener">@cowrieandcomb</a> on Instagram
+              <a href="#booking">Book a chair online</a><br>
+              A real salon version would confirm your booking on WhatsApp.
             </div>
           </div>
         </div>
@@ -284,7 +300,6 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
           <div class="map-body">
             <b>Admiralty Way, Lekki Phase 1</b>
             <p>Two minutes from the Lekki-Ikoyi link bridge end of Admiralty Way. Parking on the forecourt, generator on standby, always.</p>
-            <a class="pill pill-dark" href="https://www.google.com/maps/search/?api=1&amp;query=14+Admiralty+Way+Lekki+Phase+1+Lagos" target="_blank" rel="noopener">Get directions</a>
           </div>
         </div>
       </div>
@@ -316,13 +331,14 @@ if (window.tailwind) tailwind.config = { theme: { extend: {
         <input id="newsEmail" type="email" required placeholder="Your email address" autocomplete="email">
         <button class="pill pill-copper" type="submit">Join</button>
       </form>
-      <p class="news-thanks" id="newsThanks">You are in. See you on Sunday.</p>
+      <p class="news-thanks" id="newsThanks">Thanks. In a live version, this is where your Sunday Letter signup would confirm.</p>
     </div>
   </div>
   <div class="foot-base">
     <span>© <span id="year"></span> Cowrie &amp; Comb, Lekki Phase 1, Lagos</span>
     <span>Tue – Sun, 9am – 7pm · Closed Mondays</span>
   </div>
+  <p class="demo-note foot-demo">Concept demo built to show a salon booking flow. No bookings are taken here, and no chair is reserved.</p>
 </footer>
 
 <a class="mobile-book" id="mobileBook" href="#booking">Book a chair</a>
