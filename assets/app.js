@@ -27,10 +27,10 @@ var SERVICES = [
   {id:"bridalparty", cat:"bridal", name:"Bridal Party (4)", desc:"Hair and makeup for four, with a dedicated glam team and refreshments.", dur:"Full day", mins:480, price:320000}
 ];
 var SPECIALISTS = [
-  {id:"adaeze", name:"Adaeze Okafor", role:"Master Braider", rating:"4.9", years:"8 yrs", photo:"assets/img-09.jpg", alt:"Adaeze Okafor with long braids", note:"Knotless, twists, protective styles"},
-  {id:"tobi", name:"Tobi Adeyemi", role:"Colourist", rating:"4.8", years:"6 yrs", photo:"assets/img-10.jpg", alt:"Tobi Adeyemi smiling with voluminous silk press hair", note:"Silk press, colour, balayage"},
-  {id:"chiamaka", name:"Chiamaka Eze", role:"Nail Artist", rating:"5.0", years:"5 yrs", photo:"assets/img-11.jpg", alt:"Chiamaka Eze laughing in warm studio light", note:"Acrylic, gel art, French sets"},
-  {id:"zainab", name:"Zainab Bello", role:"Skin Therapist", rating:"4.9", years:"7 yrs", photo:"assets/img-12.jpg", alt:"Zainab Bello with a sleek bob", note:"Facials, body polish, massage"}
+  {id:"adaeze", name:"Adaeze Okafor", role:"Master Braider", years:"8 yrs", photo:"assets/img-09.jpg", alt:"Adaeze Okafor with long braids", note:"Knotless, twists, protective styles"},
+  {id:"tobi", name:"Tobi Adeyemi", role:"Colourist", years:"6 yrs", photo:"assets/img-10.jpg", alt:"Tobi Adeyemi smiling with voluminous silk press hair", note:"Silk press, colour, balayage"},
+  {id:"chiamaka", name:"Chiamaka Eze", role:"Nail Artist", years:"5 yrs", photo:"assets/img-11.jpg", alt:"Chiamaka Eze laughing in warm studio light", note:"Acrylic, gel art, French sets"},
+  {id:"zainab", name:"Zainab Bello", role:"Skin Therapist", years:"7 yrs", photo:"assets/img-12.jpg", alt:"Zainab Bello with a sleek bob", note:"Facials, body polish, massage"}
 ];
 var GALLERY = [
   {photo:"assets/img-13.jpg", alt:"Knotless braids with neat parting", title:"Knotless Braids", sub:"Adaeze · from ₦35,000"},
@@ -43,15 +43,10 @@ var GALLERY = [
 var TIERS = [
   {name:"The Regular", tag:"Start here", monthly:45000, featured:false,
    features:["1 silk press every month","1 gel manicure every month","Your regular slot held for you","10% off everything else"]},
-  {name:"The Ritual", tag:"Most loved", monthly:85000, featured:true,
+  {name:"The Ritual", tag:"The full ritual", monthly:85000, featured:true,
    features:["2 hair visits every month","2 nail visits every month","1 signature facial monthly","Priority weekend booking","15% off everything else"]},
   {name:"The Muse", tag:"Full access", monthly:150000, featured:false,
    features:["Unlimited manicures","4 hair visits every month","2 facials every month","First call on new slots","A guest pass every quarter"]}
-];
-var REVIEWS = [
-  {text:"“Three hours for knotless and I slept through half of it. No pulling, no headache, and the parts are so neat strangers keep asking.”", name:"Funmi A.", service:"Knotless Braids", initial:"F"},
-  {text:"“My silk press survived a wedding, a boat ride and Lagos humidity. Tobi understands natural hair in a way most salons only claim to.”", name:"Yetunde O.", service:"Silk Press", initial:"Y"},
-  {text:"“Booked at 9am, in the chair at 11, nails done by 12. It is the first salon in Lekki that treats my time like it matters.”", name:"Amara N.", service:"Gel Manicure", initial:"A"}
 ];
 var TIME_SLOTS = ["9:00","10:30","12:00","13:30","15:00","16:30","18:00"];
 
@@ -61,6 +56,24 @@ function serviceById(id){ for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id==
 function specById(id){ for(var i=0;i<SPECIALISTS.length;i++) if(SPECIALISTS[i].id===id) return SPECIALISTS[i]; return null; }
 function total(){ return state.services.reduce(function(s,id){ return s+serviceById(id).price; },0); }
 function totalMins(){ return state.services.reduce(function(s,id){ return s+serviceById(id).mins; },0); }
+var CLOSE_MINS = 19*60; /* 7pm close */
+function slotStartMins(slot){
+  var parts=slot.split(":");
+  return parseInt(parts[0],10)*60+parseInt(parts[1],10);
+}
+function slotFits(slot,mins){
+  return slotStartMins(slot)+(mins||0) <= CLOSE_MINS;
+}
+function latestFittingSlot(mins){
+  var latest=null;
+  for(var i=0;i<TIME_SLOTS.length;i++){ if(slotFits(TIME_SLOTS[i],mins)) latest=TIME_SLOTS[i]; }
+  return latest;
+}
+function isClosedDay(d){
+  return d.getDay()===1 ||
+    (d.getMonth()===11 && (d.getDate()===25 || d.getDate()===26)) ||
+    (d.getMonth()===0 && d.getDate()===1);
+}
 function fmtDuration(mins){
   if(!mins) return "—";
   if(mins>=480) return "Full day";
@@ -139,7 +152,16 @@ function toggleService(id,announce){
   var i=state.services.indexOf(id), s=serviceById(id);
   if(i>-1){ state.services.splice(i,1); if(announce) toast(s.name+" removed from your booking."); }
   else { state.services.push(id); if(announce) toast("<b>"+s.name+"</b> added · "+money(s.price)+" · total "+money(total())); }
-  renderMenu(); renderServicePicker(); renderSummary(); clearError();
+  var clearedTime=null;
+  if(state.time && !slotFits(state.time,totalMins())){ clearedTime=state.time; state.time=null; }
+  renderMenu(); renderServicePicker(); renderSlots(); renderSummary();
+  if(clearedTime){
+    var msg="Your "+fmtTime(clearedTime)+" start no longer works. Your services need "+
+      fmtDuration(totalMins())+" and must finish by 7pm, so please pick an earlier time.";
+    showError(msg); toast(msg);
+  } else {
+    clearError();
+  }
 }
 
 /* ---------- specialists ---------- */
@@ -148,7 +170,8 @@ function renderSpecialists(){
     return '<article class="spec-card reveal"><div class="arch"><img src="'+sp.photo+'" alt="'+sp.alt+'" loading="lazy"></div>'+
       '<h3 class="spec-name">'+sp.name+"</h3>"+
       '<div class="spec-role">'+sp.role+"</div>"+
-      '<div class="spec-meta"><span><span class="star">★</span> <b>'+sp.rating+'</b></span><span aria-hidden="true">·</span><span>'+sp.years+" experience</span></div>"+
+      '<div class="spec-meta"><span>'+sp.years+" experience</span></div>"+
+      '<p class="spec-note">'+sp.note+"</p>"+
       '<button type="button" class="book-with" data-book-with="'+sp.id+'">Book with '+sp.name.split(" ")[0]+"</button></article>";
   }).join("");
   $$("[data-book-with]").forEach(function(b){
@@ -230,7 +253,7 @@ function renderSpecPicker(){
     var sel=state.specialist===sp.id;
     return '<button type="button" class="spec-option'+(sel?" selected":"")+'" data-spec="'+sp.id+'" aria-pressed="'+sel+'">'+
       '<img src="'+sp.photo+'" alt="">'+
-      "<span><b>"+sp.name+"</b><span>"+sp.role+" · ★ "+sp.rating+"<br>"+sp.note+"</span></span></button>";
+      "<span><b>"+sp.name+"</b><span>"+sp.role+"<br>"+sp.note+"</span></span></button>";
   }).join("");
   $$("#specPicker [data-spec]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -250,7 +273,7 @@ var DATES=[];
     var d=new Date(today); d.setDate(today.getDate()+i);
     DATES.push(d);
   }
-  for(var j=0;j<DATES.length;j++){ if(DATES[j].getDay()!==1){ state.date=DATES[j]; break; } }
+  for(var j=0;j<DATES.length;j++){ if(!isClosedDay(DATES[j])){ state.date=DATES[j]; break; } }
 })();
 function dateKey(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function fmtDate(d){
@@ -258,7 +281,7 @@ function fmtDate(d){
 }
 function renderDates(){
   $("#dateGrid").innerHTML=DATES.map(function(d,i){
-    var closed=d.getDay()===1;
+    var closed=isClosedDay(d);
     var sel=state.date&&dateKey(state.date)===dateKey(d);
     return '<button type="button" class="date-chip'+(sel?" selected":"")+'" data-date="'+i+'" '+(closed?"disabled":"")+
       ' aria-pressed="'+!!sel+'" aria-label="'+fmtDate(d)+(closed?", closed":"")+'">'+
@@ -294,12 +317,26 @@ function fmtTime(slot){
 }
 function renderSlots(){
   if(!state.date){ $("#slotGrid").innerHTML=""; return; }
+  var mins=totalMins();
+  if(state.time && !slotFits(state.time,mins)) state.time=null;
   $("#slotGrid").innerHTML=TIME_SLOTS.map(function(slot){
-    var booked=slotBooked(state.date,slot), past=slotPast(state.date,slot);
-    var dis=booked||past, sel=state.time===slot;
+    var booked=slotBooked(state.date,slot), past=slotPast(state.date,slot), fits=slotFits(slot,mins);
+    var dis=booked||past||!fits, sel=state.time===slot;
+    var reason=!fits?", too late for your services to finish by 7pm":booked?", booked":past?", past":"";
     return '<button type="button" class="slot'+(sel?" selected":"")+'" data-slot="'+slot+'" '+(dis?"disabled":"")+
-      ' aria-pressed="'+sel+'" aria-label="'+fmtTime(slot)+(booked?", booked":past?", past":"")+'">'+fmtTime(slot)+"</button>";
+      ' aria-pressed="'+sel+'" aria-label="'+fmtTime(slot)+reason+'">'+fmtTime(slot)+"</button>";
   }).join("");
+  var note=$("#slotNote span");
+  if(note){
+    var latest=latestFittingSlot(mins);
+    if(mins && !latest){
+      note.textContent="Your services need "+fmtDuration(mins)+", which cannot finish by 7pm from any start time here. Remove a service or split the visit across two days.";
+    } else if(mins){
+      note.textContent="Your services take "+fmtDuration(mins)+", so the latest start we can offer is "+fmtTime(latest)+". Greyed-out times are taken, past, or too late to finish by 7pm.";
+    } else {
+      note.textContent="Pick a start time that lets your services finish by 7pm.";
+    }
+  }
   $$("#slotGrid [data-slot]").forEach(function(b){
     b.addEventListener("click",function(){
       state.time=b.getAttribute("data-slot");
@@ -333,8 +370,13 @@ $("#nextBtn").addEventListener("click",function(){
   } else if(state.step===2){
     goStep(3);
   } else if(state.step===3){
-    if(!state.date){ showError("Pick a day for your visit."); return; }
-    if(!state.time){ showError("Pick a time. Greyed-out slots are already taken."); return; }
+    if(!state.date || isClosedDay(state.date)){ showError("Pick an open day for your visit. We are closed on Mondays, 25 and 26 December and 1 January."); return; }
+    if(!state.time){ showError("Pick a time. Greyed-out slots are taken, past, or too late to finish by 7pm."); return; }
+    if(!slotFits(state.time,totalMins())){
+      state.time=null; renderSlots(); renderSummary();
+      showError("That start time no longer works. Your services must finish by 7pm, so please pick an earlier time.");
+      return;
+    }
     goStep(4);
   } else if(state.step===4){
     confirmBooking();
@@ -344,6 +386,11 @@ $("#nextBtn").addEventListener("click",function(){
 });
 
 function confirmBooking(){
+  if(!state.date || isClosedDay(state.date) || !state.time || !slotFits(state.time,totalMins())){
+    state.time=null; renderSlots(); renderSummary(); goStep(3);
+    showError("Please pick an open day and a start time that lets your services finish by 7pm.");
+    return;
+  }
   var name=$("#bkName").value.trim(), phone=$("#bkPhone").value.trim();
   if(name.length<2){ showError("Please add your name so we know whose chair to hold."); $("#bkName").focus(); return; }
   if(phone.replace(/\D/g,"").length<10){ showError("Please add a valid phone or WhatsApp number."); $("#bkPhone").focus(); return; }
@@ -352,7 +399,7 @@ function confirmBooking(){
   var specName=sp?sp.name+" ("+sp.role+")":"Any specialist";
   var services=state.services.map(function(id){return serviceById(id).name;}).join(", ");
   $("#confirmRef").textContent=ref;
-  $("#confirmIntro").textContent="Thank you, "+name.split(" ")[0]+". We will confirm on WhatsApp within the hour during opening times.";
+  $("#confirmIntro").textContent="Thank you, "+name.split(" ")[0]+". Here is the booking summary a real salon would receive and confirm on WhatsApp.";
   var rows=[
     ["Booking reference",ref],
     ["Service",services],
@@ -361,16 +408,12 @@ function confirmBooking(){
     ["Time",fmtTime(state.time)],
     ["Chair time",fmtDuration(totalMins())],
     ["Total",money(total())],
-    ["Deposit to secure","₦5,000"],
+    ["Deposit (live version)","₦5,000"],
     ["Balance at the salon",money(Math.max(0,total()-5000))]
   ];
   $("#confirmDetails").innerHTML=rows.map(function(r){
     return '<div class="sum-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+"</span></div>";
   }).join("");
-  var msg="Hello Cowrie & Comb, I just booked online.\nReference: "+ref+"\nName: "+name+
-    "\nService: "+services+"\nSpecialist: "+specName+"\nWhen: "+fmtDate(state.date)+" at "+fmtTime(state.time)+
-    "\nTotal: "+money(total())+"\nPlease confirm my chair.";
-  $("#whatsConfirm").href="https://wa.me/2348012345678?text="+encodeURIComponent(msg);
   $("#bookingGrid").style.display="none";
   $("#confirmCard").classList.add("show");
   $("#confirmCard").scrollIntoView({behavior:"smooth",block:"center"});
@@ -416,15 +459,6 @@ $$(".billing-toggle button").forEach(function(b){
   });
 });
 
-/* ---------- reviews ---------- */
-function renderReviews(){
-  $("#reviewCards").innerHTML=REVIEWS.map(function(r){
-    return '<article class="review-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>'+
-      "<p>"+r.text+"</p>"+
-      '<div class="review-who"><span class="avatar">'+r.initial+"</span><span><b>"+r.name+"</b><span>"+r.service+"</span></span></div></article>";
-  }).join("");
-}
-
 /* ---------- newsletter ---------- */
 $("#newsForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -432,7 +466,7 @@ $("#newsForm").addEventListener("submit",function(e){
   if(!email||email.indexOf("@")===-1) return;
   $("#newsForm").style.display="none";
   $("#newsThanks").style.display="block";
-  toast("Welcome to <b>The Sunday Letter</b>.");
+  toast("Thanks. In a live version, <b>The Sunday Letter</b> signup would confirm here.");
 });
 
 /* ---------- reveal + mobile book bar ---------- */
@@ -463,6 +497,6 @@ function observeReveals(){
 $("#year").textContent=new Date().getFullYear();
 renderTabs(); renderMenu(); renderSpecialists(); renderGallery();
 renderServicePicker(); renderSpecPicker(); renderDates(); renderSlots();
-renderSummary(); renderStepDots(); renderTiers(); renderReviews();
+renderSummary(); renderStepDots(); renderTiers();
 observeReveals();
 })();
